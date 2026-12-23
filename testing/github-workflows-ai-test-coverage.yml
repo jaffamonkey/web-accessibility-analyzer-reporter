@@ -1,0 +1,52 @@
+name: Automated Test & AI Coverage
+
+on:
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  python-tests-and-coverage:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install pytest pytest-cov pytest-recording
+
+      - name: Run pytest with XML coverage
+        run: |
+          pytest --cov=src --cov-report=xml:coverage.xml
+
+      - name: Generate missing unit tests with Qodo Cover
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          pip install qodo-cover
+          cover-agent \
+            --source-file-path "src/analyzer.py" \
+            --test-file-path "tests/test_analyzer.py" \
+            --code-coverage-report-path "coverage.xml" \
+            --test-command "pytest --cov=src --cov-report=xml:coverage.xml" \
+            --test-command-dir "." \
+            --coverage-type "cobertura" \
+            --desired-coverage 85 \
+            --max-iterations 3 \
+            --model "gemini/gemini-2.5-pro"
+
+      - name: Commit generated tests to PR
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "test: add AI-generated pytest cases for uncovered logic"

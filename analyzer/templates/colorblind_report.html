@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="static/images/favicon.ico" sizes="any">
+    <title>Color Vision Deficiency (CVD) Report</title>
+
+    <link rel="stylesheet" href="static/css/combined.css">
+</head>
+
+<body>
+    <div class="shell">
+        <section class="hero">
+            <h1>Color Vision Deficiency (CVD) Report</h1>
+            <p>Full-page emulation of Protanopia, Deuteranopia, Tritanopia, and Achromatopsia visual deficiencies.</p>
+            <div class="top-links" id="topLinks">
+                <a class="doc-link-button" href="/hub">← Back to Hub Home</a>
+                <a class="doc-link-button" id="virtualScreenreaderLink" href="#">Virtual Screenreader</a>
+                <a class="doc-link-button" id="domTreeLink" href="#">DOM Tree Explorer</a>
+                <a class="doc-link-button" id="tabMapLink" href="#">Tab Map</a>
+                <a class="doc-link-button" id="contrastReportLink" href="#">Contrast Report</a>
+                <a class="doc-link-button" id="colorblindReportLink" href="#">Color Vision Deficiency (CVD) Report</a>
+            </div>
+        </section>
+
+        <section class="layout">
+            <!-- Sidebar -->
+            <aside class="panel">
+                <div class="panel-head">Pages</div>
+                <div class="panel-body">
+                    <div id="pageList" class="page-list"></div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="panel">
+                <div class="panel-head" id="detailTitle">Simulation Details</div>
+                <div class="panel-body">
+                    <div class="report-meta">
+                        <p><strong>Title:</strong> <span id="pageTitle">-</span></p>
+                        <p><strong>URL:</strong> <span id="pageUrl">-</span></p>
+                    </div>
+
+                    <div id="results" class="images-grid">
+                        <div class="empty-state">Select a page to view simulations.</div>
+                    </div>
+                </div>
+            </main>
+        </section>
+    </div>
+
+    <script src="static/js/colorblind_report.js"></script>
+
+
+</body>
+
+</html>

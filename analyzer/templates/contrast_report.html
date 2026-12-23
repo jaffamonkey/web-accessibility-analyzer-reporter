@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <link rel="icon" href="static/images/favicon.ico" sizes="any">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Color Contrast Report</title>
+  
+  <link rel="stylesheet" href="static/css/combined.css">
+</head>
+
+<body>
+  <div class="shell">
+    <section class="hero">
+      <h1>Color Contrast Report</h1>
+      <p>Per-page visual contrast evaluation rendering raw text and background color pairs flagged as invalid by the
+        contrast engine.</p>
+
+      <div class="top-links" id="topLinks">
+        <a class="doc-link-button" href="/hub">← Back to Hub Home</a>
+        <a class="doc-link-button" id="virtualScreenreaderLink" href="#">Virtual Screenreader</a>
+        <a class="doc-link-button" id="domTreeLink" href="#">DOM Tree Explorer</a>
+        <a class="doc-link-button" id="tabMapLink" href="#">Tab Map</a>
+        <a class="doc-link-button" id="contrastReportLink" href="#">Contrast Report</a>
+        <a class="doc-link-button" id="colorblindReportLink" href="#">Color Vision Deficiency (CVD) Report</a>
+      </div>
+    </section>
+
+    <section class="layout">
+      <!-- Sidebar -->
+      <aside class="panel">
+        <div class="panel-head">Pages</div>
+        <div class="panel-body">
+          <input id="pageSearchInput" class="search" type="text" placeholder="Filter pages...">
+          <div id="pageList" class="page-list"></div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="panel">
+        <div class="panel-head" id="detailTitle">Report Details</div>
+        <div class="panel-body">
+
+          <!-- Filters & Controls -->
+          <div class="controls-grid">
+            <div class="control-group">
+              <label for="searchInput">Search text or selector</label>
+              <input id="searchInput" type="text" placeholder="e.g. #header, 'Read more'">
+            </div>
+            <div class="control-group">
+              <label for="sortSelect">Sort by</label>
+              <select id="sortSelect">
+                <option value="worst">Worst contrast first</option>
+                <option value="severity">Severity</option>
+                <option value="text">Text</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="issueTypeSelect">Issue type</label>
+              <select id="issueTypeSelect">
+                <option value="all">All text</option>
+                <option value="normal">Normal text</option>
+                <option value="large">Large text</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="checks">
+            <label><input type="checkbox" id="failedOnly" checked=""> Failed only</label>
+            <label><input type="checkbox" id="visibleOnly" checked=""> Visible only</label>
+            <label><input type="checkbox" id="showHidden"> Include hidden items</label>
+          </div>
+
+          <!-- Summary Metrics -->
+          <div class="summary-grid">
+            <div class="metric-card">
+              <div class="metric-title">Total pairs</div>
+              <div class="metric-value" id="totalPairs">0</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-title">Visible failures</div>
+              <div class="metric-value" id="visibleFailures">0</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-title">Hidden failures</div>
+              <div class="metric-value" id="hiddenFailures">0</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-title">Worst ratio</div>
+              <div class="metric-value" id="worstRatio">-</div>
+            </div>
+          </div>
+
+          <!-- Meta -->
+          <div class="report-meta">
+            <p><strong>Title:</strong> <span id="pageTitle">-</span></p>
+            <p><strong>URL:</strong> <span id="pageUrl">-</span></p>
+          </div>
+
+          <!-- Results -->
+          <div class="results-grid" id="results">
+            <div class="empty-state">Select a page to view contrast results.</div>
+          </div>
+
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <script src="static/js/contrast_report.js"></script>
+
+
+</body></html>

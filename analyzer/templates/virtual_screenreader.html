@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="static/images/favicon.ico" sizes="any">
+  <title>Virtual Screenreader Output</title>
+  
+  <link rel="stylesheet" href="static/css/combined.css">
+</head>
+
+<body>
+  <div class="shell">
+    <section class="hero">
+      <h1>Virtual Screenreader Output</h1>
+      <p>
+        Linearized page output showing the sequence of elements and text that the virtual screenreader reports.
+      </p>
+
+      <div class="top-links" id="topLinks">
+        <a class="doc-link-button" href="/hub">← Back to Hub Home</a>
+        <a class="doc-link-button" id="virtualScreenreaderLink" href="#">Virtual Screenreader</a>
+        <a class="doc-link-button" id="domTreeLink" href="#">DOM Tree Explorer</a>
+        <a class="doc-link-button" id="tabMapLink" href="#">Tab Map</a>
+        <a class="doc-link-button" id="contrastReportLink" href="#">Contrast Report</a>
+        <a class="doc-link-button" id="colorblindReportLink" href="#">Color Vision Deficiency (CVD) Report</a>
+      </div>
+
+    </section>
+
+    <section class="layout">
+      <aside class="panel">
+        <div class="panel-head">Pages</div>
+        <div class="panel-body">
+          <input id="searchInput" class="search" type="text" placeholder="Filter pages...">
+          <div id="pageList" class="page-list"></div>
+        </div>
+      </aside>
+
+      <main class="panel">
+        <div class="panel-head" id="detailTitle">Output</div>
+        <div class="panel-body">
+          <div class="toolbar">
+            <button id="copyBtn" type="button">Copy transcript</button>
+          </div>
+          <div id="detailMeta" class="muted" style="margin-bottom:12px;"></div>
+          <div id="transcript" class="transcript">Select a page to view transcript.</div>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <script src="static/js/virtual_screenreader.js"></script>
+
+
+</body></html>

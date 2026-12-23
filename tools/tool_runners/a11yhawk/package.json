@@ -1,0 +1,14 @@
+{
+  "name": "a11yhawk-runner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node run_a11yhawk_llm.mjs",
+    "postinstall": "npx playwright install chromium-headless-shell"
+  },
+  "dependencies": {
+    "a11yhawk": "^0.2.0",
+    "playwright": "1.57.0"
+  }
+}

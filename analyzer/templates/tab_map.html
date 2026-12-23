@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="static/images/favicon.ico" sizes="any">
+  <title>Visual Explorer</title>
+  
+  <link rel="stylesheet" href="static/css/combined.css">
+</head>
+
+<body>
+  <div class="shell">
+    <section class="hero">
+      <h1>Visual Explorer</h1>
+      <p>
+        Switch between a clean page preview and the keyboard tab-order map, review focusable counts, and open either
+        view in a larger overlay.
+      </p>
+
+      <div class="top-links" id="topLinks">
+        <a class="doc-link-button" href="/hub">← Back to Hub Home</a>
+        <a class="doc-link-button" id="virtualScreenreaderLink" href="#">Virtual Screenreader</a>
+        <a class="doc-link-button" id="domTreeLink" href="#">DOM Tree Explorer</a>
+        <a class="doc-link-button" id="tabMapLink" href="#">Tab Map</a>
+        <a class="doc-link-button" id="contrastReportLink" href="#">Contrast Report</a>
+        <a class="doc-link-button" id="colorblindReportLink" href="#">Color Vision Deficiency (CVD) Report</a>
+      </div>
+    </section>
+
+    <section class="layout">
+      <aside class="panel">
+        <div class="panel-head">Pages</div>
+        <div class="panel-body">
+          <input id="searchInput" class="search" type="text" placeholder="Filter pages...">
+          <div class="toolbar">
+            <button id="clearFilterBtn" type="button">Clear filter</button>
+          </div>
+          <div id="pageList" class="page-list"></div>
+        </div>
+      </aside>
+
+      <main class="panel">
+        <div class="panel-head" id="detailTitle">Visual Explorer</div>
+        <div class="panel-body">
+          <div class="toolbar view-toggle" role="group" aria-label="Visual view">
+            <button id="previewViewBtn" type="button">Preview</button>
+            <button id="tabMapViewBtn" type="button" class="is-active">Tab Map</button>
+            <button id="openFullBtn" type="button" disabled="">Open full view</button>
+          </div>
+          <div id="detailMeta" class="muted" style="margin-bottom:12px;"></div>
+          <div id="previewArea" class="preview-wrap">
+            <div class="preview-empty">Select a page to view visual output.</div>
+          </div>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">×</button>
+      <img id="lightboxImage" alt="Expanded tab map preview">
+    </div>
+  </div>
+
+  <script src="static/js/tab_map.js"></script>
+
+
+</body></html>

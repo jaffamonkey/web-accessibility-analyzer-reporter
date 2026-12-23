@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="static/images/favicon.ico" sizes="any">
+  <title>Sign In - Systemic Accessibility Analyzer</title>
+
+  <!-- Supabase JS Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+  <link rel="stylesheet" href="static/css/login.css">
+</head>
+
+<body>
+
+  <div class="login-container">
+    <!-- The Authentication Form -->
+    <div class="auth-card">
+      <h2>Sign in to access your systemic analyzer dashboard.</h2>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" class="form-input" required="" placeholder="you@company.com">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="form-input" required="" placeholder="••••••••">
+          <div style="text-align: right; margin-top: 4px;">
+            <a href="#" id="forgotPasswordLink"
+              style="font-size: 0.85rem; color: var(--primary); text-decoration: none;">Forgot password?</a>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 16px;">
+          <button type="submit" class="btn-submit" id="submitBtn">Sign In</button>
+          <button type="button" class="btn-submit" id="registerBtn"
+            style="background: #ffffff; color: var(--primary); border: 1px solid var(--primary);">Create
+            Account</button>
+        </div>
+
+        <div id="authMessage"></div>
+      </form>
+
+      <!-- The System Limits Information Box -->
+      <div class="info-card">
+        <h3>Current System Limits</h3>
+        <p style="font-size: 0.9rem; color: var(--muted); margin-top: -10px;">To ensure fair usage of the analysis
+          engines, the following limits apply to the free tier account:</p>
+        <ul>
+          <li><strong>5 URLs per Audit:</strong> Each job run is limited to a maximum of 5 distinct URLs (unlimited
+            for lifetime subscribers).</li>
+          <li><strong>One Active Job:</strong> You may only have one saved audit at a time. To run a new analysis, you
+            must first click "Delete" on your existing job in the Hub.</li>
+        </ul>
+      </div>
+      <p class="footer-text">© 2026 <a href="https://practicalaccessibility.co.uk/">Practical Accessibility Ltd</a> | <a
+          id="dataPrivacyLink" href="/data_privacy.html">Data Privacy</a></p>
+    </div>
+  </div>
+
+  <script src="static/js/login.js"></script>
+
+
+</body>
+
+</html>

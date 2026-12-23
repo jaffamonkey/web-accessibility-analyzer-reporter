@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="static/images/favicon.ico" sizes="any">
+  <title>Systemic Accessibility Analyzer - Tools Guide</title>
+  
+  <link rel="stylesheet" href="static/css/tools_guide.css">
+</head>
+
+<body>
+  <div class="doc-shell">
+    <div class="doc-header">
+      <h1>Tools Guide</h1>
+      <div class="doc-meta">Comprehensive reference of automated testing engines and visual explorer tools used across the framework.</div>
+      <div class="top-links" id="topLinks">
+        <a class="doc-link-button" href="/hub">← Back to Hub Home</a>
+        <a class="doc-link-button" id="projectGuideLink" href="/tools_guide.html">Tools Guide</a>
+        <a class="doc-link-button" id="componentGuideLink" href="/component_learning_guide.html">Component Learning</a>
+        <a class="doc-link-button" id="dashboardGuideLink" href="/dashboard_guide.html">Dashboard Guide</a>
+        <a class="doc-link-button" id="workbookGuideLink" href="/workbook_guide.html">Workbook Guide</a>
+        <a class="doc-link-button" id="roadmapGuideLink" href="/roadmap_guide.html">Roadmap</a>
+        <a class="doc-link-button" id="dataPrivacyLink" href="/data_privacy.html">Data Privacy</a>
+      </div>
+    </div>
+
+    <div class="doc-body prose">
+
+      <h2>Automated Testing &amp; Compliance Engines</h2>
+      <p class="section-desc">Core engines and scanners used to evaluate programmatic WCAG compliance, generate audit metrics, and integrate into testing pipelines.</p>
+
+      <div class="tools-grid">
+        <div class="tool-card">
+          <h3>Axe-core</h3>
+          <p>An open-source accessibility testing engine developed by Deque Systems. It serves as the underlying compliance engine for numerous browser extensions and testing frameworks, focusing on programmatic accuracy and low false-positive rates against WCAG standards.</p>
+        </div>
+
+        <div class="tool-card">
+          <h3>UUV (User-centric Usecases Validator)</h3>
+          <p>An open-source testing solution that simplifies the creation and execution of end-to-end (E2E) tests focused heavily on user-centric use cases and accessibility compliance, making validation understandable across cross-functional teams.</p>
+        </div>
+
+        <div class="tool-card">
+          <h3>Lighthouse</h3>
+          <p>An automated, open-source tool by Google integrated directly into Chrome DevTools to audit web page performance, progressive web apps, SEO, and accessibility, leveraging axe-core for its core accessibility evaluation suite.</p>
+        </div>
+
+        <div class="tool-card">
+          <h3>A11yhawk</h3>
+          <p>An open-source, self-hostable accessibility scanning engine that loads pages in a real browser environment, runs deterministic Lighthouse audits, and supports optional LLM-driven analysis of full-page code structures.</p>
+        </div>
+
+        <div class="tool-card">
+          <h3>IBM Accessibility Checker</h3>
+          <p>A browser extension and assessment suite created by IBM that evaluates web applications against detailed WCAG checkpoints, offering granular reporting, code-level highlights, and practical remediation guidance.</p>
+        </div>
+
+        <div class="tool-card">
+          <h3>Oobee (formerly Purple A11y)</h3>
+          <p>An automated web accessibility testing tool designed for software development pipelines, enabling teams to continuously scan codebases and identify accessibility defects early in development.</p>
+        </div>
+
+        <div class="tool-card">
+          <h3>Pa11y</h3>
+          <p>A flexible command-line and Node.js-based automated accessibility testing utility designed to run checks against web pages and integrate effortlessly into continuous integration and continuous deployment (CI/CD) pipelines.</p>
+        </div>
+
+        <div class="tool-card">
+          <h3>HTML CodeSniffer</h3>
+          <p>A client-side JavaScript bookmarklet and script that inspects an active HTML DOM and detects violations of defined accessibility standards like WCAG and Section 508 directly in the browser window.</p>
+        </div>
+
+        <div class="tool-card">
+          <h3>Siteimprove Alfa</h3>
+          <p>An open, standards-based accessibility conformance testing engine that evaluates web pages built with HTML, CSS, and JavaScript against official Accessibility Conformance Testing (ACT) rules and WCAG guidelines.</p>
+        </div>
+
+        <div class="tool-card">
+          <h3>SpecA11y</h3>
+          <p>An automated WCAG accessibility checker powered by Playwright that performs interactive testing—including focus indicator verification, reflow testing, and keyboard trap detection—while featuring forward-looking support for WCAG 3.0 draft rules.</p>
+        </div>
+      </div>
+
+      <h2>Visual &amp; Interactive Explorer Tools</h2>
+      <p class="section-desc">Specialized visual inspection utilities designed to inspect document structure, focus flow, and visual accessibility states in real time.</p>
+
+      <div class="tools-grid">
+        <div class="tool-card">
+          <h3>Visual Screenreader</h3>
+          <p>An assistive inspection utility that renders spoken or announced screen reader live regions and ARIA landmarks directly into a visual overlay, allowing auditors to observe screen reader reading order and announcements visually.</p>
+        </div>
+
+        <div class="tool-card">
+          <h3>DOM Tree Inspector</h3>
+          <p>A structural visualization tool that parses and displays the live Document Object Model hierarchy, highlighting semantic relationships, interactive nodes, and ARIA state attributes in an accessible tree view.</p>
+        </div>
+
+        <div class="tool-card">
+          <h3>Contrast Checker</h3>
+          <p>A specialized color analysis tool that evaluates foreground and background color combinations against WCAG 2.1 contrast ratio requirements (4.5:1 for normal text, 3:1 for large text and UI components).</p>
+        </div>
+
+        <div class="tool-card">
+          <h3>Tab Mapper</h3>
+          <p>An interactive navigation tool that maps, traces, and visualizes the sequential keyboard focus order across interactive elements on a web page, instantly revealing focus traps or illogical tab flows.</p>
+        </div>
+
+        <div class="tool-card">
+          <h3>Colourblind Viewer</h3>
+          <p>A visual simulation utility that filters web pages across various types of color vision deficiencies (such as Protanopia, Deuteranopia, Tritanopia, and Achromatopsia) to verify that information is never conveyed through color alone.</p>
+        </div>
+      </div>
+
+      <h2>Markup &amp; Standards Validators</h2>
+      <p class="section-desc">Structural validators ensuring underlying document correctness and standards compliance.</p>
+
+      <div class="syntax-section">
+        <h3>Nu HTML Checker</h3>
+        <p>A markup and syntax validator that checks HTML, SVG, and MathML documents against W3C specifications. It represents a different kind of validator focused on structural document correctness and standards compliance rather than specific accessibility heuristics, though valid markup forms a foundational layer for accessible experiences.</p>
+        
+        <hr style="margin: 1.25rem 0; border: 0; border-top: 1px solid var(--border);">
+
+        <h4>How Nu HTML Checker Relates to WCAG</h4>
+        <ul>
+          <li><strong>Syntax and Parsing:</strong> WCAG Success Criterion 4.1.1 (Parsing) requires proper nesting, complete tags, and unique IDs. Fixing errors flagged by the Nu HTML Checker helps satisfy these technical markup requirements.</li>
+          <li><strong>Accessibility Checks:</strong> The checker flags semantic and accessibility-related mistakes like missing form labels, invalid ARIA attributes, or incorrect element use.</li>
+          <li><strong>Filtering for WCAG:</strong> Specific tools, such as bookmarklets created by accessibility experts, can filter the output of the Nu HTML Checker to highlight messages relevant to specific requirements like WCAG 2.1.</li>
+          <li><strong>Not a Full Audit:</strong> It is a syntax and conformance checker, meaning it cannot test for contrast, keyboard navigation, or overall content accessibility, and must be paired with manual audits or dedicated accessibility testing tools.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <p class="footer-text">© 2026 <a href="https://practicalaccessibility.co.uk/">Practical Accessibility Ltd</a>  |  <a id="dataPrivacyLink" href="/data_privacy.html" "="">Data Privacy</a></p>
+  </div>
+
+  <script src="static/js/guides.js"></script>
+
+
+</body></html>

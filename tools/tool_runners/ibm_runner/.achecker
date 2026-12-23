@@ -1,0 +1,12 @@
+ruleArchive: latest
+
+policies:
+  - WCAG_2_2
+
+failLevels:
+  - violation
+
+reportLevels:
+  - violation
+
+outputFormat: []

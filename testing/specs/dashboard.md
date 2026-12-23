@@ -1,0 +1,1 @@
+Plan: Invoke the Planner agent and give it a tight prompt—for example: "Use tests/seed.spec.ts to log in to staging, explore the Hub job form and an existing completed Code Check dashboard

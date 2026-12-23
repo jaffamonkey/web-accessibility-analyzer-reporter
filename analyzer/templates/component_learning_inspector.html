@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="static/images/favicon.ico" sizes="any">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Component Learning Inspector</title>
+
+  <link rel="stylesheet" href="static/css/component_learning_inspector.css">
+</head>
+
+<body>
+  <main class="page">
+    <section class="hero">
+      <!-- <p class="eyebrow">Inspector</p> -->
+      <h1>Component Learning Inspector</h1>
+      <p class="intro">
+        This page to to inspect learned component mappings, noisy selector patterns, null assignments, and
+        low-confidence entries. These are results from ALL audit job runs, but if you are on a paid plan, you will have
+        your own component learning system.
+      </p>
+      <div class="hero-actions">
+        <button class="doc-link-button" onclick="location.href='/dashboard'" type="button">← Back to Hub Home</button>
+        <button class="doc-link-button" id="reloadBtn" type="button">Reload data</button>
+        <button class="doc-link-button" id="downloadBtn" type="button">Download JSON backup</button>
+      </div>
+    </section>
+
+    <section class="summary" aria-label="Learning summary">
+      <div class="metric"><strong id="totalEntries">0</strong><span>Total learned entries</span></div>
+      <div class="metric"><strong id="distinctComponents">0</strong><span>Distinct mapped components</span></div>
+      <div class="metric"><strong id="nullEntries">0</strong><span>Unassigned entries</span></div>
+      <div class="metric"><strong id="lowConfidence">0</strong><span>Low-confidence entries</span></div>
+      <div class="metric"><strong id="noisyEntries">0</strong><span>Likely noisy patterns</span></div>
+    </section>
+
+    <section class="layout">
+      <aside class="panel">
+        <div class="panel-head">Filters</div>
+        <div class="panel-body">
+          <div class="stack">
+            <div>
+              <label for="searchInput">Search pattern or component</label>
+              <input id="searchInput" type="text" placeholder="Search…">
+            </div>
+            <div>
+              <label for="componentFilter">Component</label>
+              <select id="componentFilter">
+                <option value="">All components</option>
+              </select>
+            </div>
+            <div>
+              <label for="qualityFilter">Quality view</label>
+              <select id="qualityFilter">
+                <option value="">All entries</option>
+                <option value="unassigned">Unassigned only</option>
+                <option value="low">Low confidence only</option>
+                <option value="noisy">Likely noisy only</option>
+                <option value="strong">Strong learning only</option>
+              </select>
+            </div>
+            <div>
+              <label for="minCountInput">Minimum count</label>
+              <input id="minCountInput" type="number" min="0" value="0">
+            </div>
+            <div>
+              <label for="sortSelect">Sort by</label>
+              <select id="sortSelect">
+                <option value="count_desc">Highest count</option>
+                <option value="confidence_asc">Lowest confidence</option>
+                <option value="confidence_desc">Highest confidence</option>
+                <option value="component_asc">Component A–Z</option>
+                <option value="key_asc">Pattern A–Z</option>
+              </select>
+            </div>
+            <div>
+              <label>Quick filters</label>
+              <div class="chip-row">
+                <button class="chip" data-chip="unassigned" type="button">Unassigned</button>
+                <button class="chip" data-chip="low" type="button">Low confidence</button>
+                <button class="chip" data-chip="noisy" type="button">Likely noisy</button>
+                <button class="chip" data-chip="strong" type="button">Strong learning</button>
+              </div>
+            </div>
+            <div class="status-note info">
+              Version 1 is intentionally review-first. Editing actions are placeholders for safe wiring later.
+            </div>
+            <div class="small" id="sourceInfo"></div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="panel">
+        <div class="panel-head">Learned entries</div>
+        <div class="panel-body">
+          <div class="toolbar-top">
+            <div class="small" id="resultsSummary">0 visible entries</div>
+            <div class="pager-group">
+              <label for="pageSizeSelect" style="margin:0;">Rows</label>
+              <select id="pageSizeSelect" style="width:auto; min-width:88px;">
+                <option value="10">10</option>
+                <option value="25" selected="">25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pattern / key</th>
+                  <th>Component</th>
+                  <th>Confidence</th>
+                  <th>Count</th>
+                  <th>Quality flag</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="pager">
+            <div class="pager-group">
+              <button id="prevPageBtn" type="button">Previous</button>
+              <button id="nextPageBtn" type="button">Next</button>
+            </div>
+            <div class="small" id="pageInfo">Page 1</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel detail-panel">
+        <div class="panel-head">Entry detail</div>
+        <div class="panel-body">
+          <div id="detailEmpty" class="muted-box">
+            Select a learning entry to inspect its pattern, component assignment, confidence, and likely quality.
+          </div>
+
+          <div id="detailContent" class="detail-grid" hidden="">
+            <div class="detail-block">
+              <h3>Pattern / key</h3>
+              <p class="key" id="detailKey"></p>
+            </div>
+            <div class="detail-block">
+              <h3>Assigned component</h3>
+              <p id="detailComponent"></p>
+            </div>
+            <div class="detail-block">
+              <h3>Confidence and count</h3>
+              <p id="detailMeta"></p>
+            </div>
+            <div class="detail-block">
+              <h3>Quality assessment</h3>
+              <p id="detailQuality"></p>
+            </div>
+            <div class="detail-block">
+              <h3>Suggested next step</h3>
+              <p id="detailSuggestion"></p>
+              <div class="detail-actions">
+                <button type="button" id="assignBtn">Assign component</button>
+                <button type="button" id="clearBtn">Clear component</button>
+                <button type="button" id="deleteBtn">Delete entry</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="static/js/component_learning_inspector.js"></script>
+
+
+</body>
+
+</html>

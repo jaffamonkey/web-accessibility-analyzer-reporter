@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="static/images/favicon.ico" sizes="any">
+  <title>Public Audits - Directory</title>
+  
+  <link rel="stylesheet" href="static/css/jobs_list.css">
+</head>
+<body>
+
+  <div class="doc-shell">
+    <div class="top-links">
+      <button class="doc-link-button" onclick="location.href='/dashboard'" type="button">← Back to Hub Home</button>
+    </div>
+
+    <h2>Public Audit Directory</h2>
+    <p class="text-sm text-gray-500">A complete historical log of system analysis jobs (Total: {{ total_count }})</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Job Details</th>
+          <th>Status</th>
+          <th>Timestamps</th>
+          <!-- <th>Public Link</th> -->
+        </tr>
+      </thead>
+      <tbody>
+        {% for job in jobs %}
+        <tr>
+          <td>
+            <strong>{{ job.name }}</strong><br>
+            <span class="text-sm text-gray-500">{{ job.slug }}</span>
+          </td>
+          <td>
+            {% if job.status == 'completed' %}
+              <span class="badge badge-green">completed</span>
+            {% elif job.status == 'failed' %}
+              <span class="badge badge-red">failed</span>
+            {% else %}
+              <span class="badge badge-gray">{{ job.status }}</span>
+            {% endif %}
+          </td>
+          <td class="text-sm text-gray-500">
+            Started: {{ job.started_at }}<br>
+            Finished: {{ job.completed_at }}
+          </td>
+          <!-- <td>
+            {% if job.slug %}
+              <a class="action-link" href="/report/{{ job.slug }}">View Public Result</a>
+            {% else %}
+              <span class="text-gray-400">N/A</span>
+            {% endif %}
+          </td> -->
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="4" style="text-align: center; padding: 2rem; color: #6b7280;">
+            No audit jobs found in history.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <!-- Pagination Controls -->
+    {% if total_pages > 1 %}
+    <div class="pagination-controls" style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        {% if page > 1 %}
+          <a class="doc-link-button" href="/jobs-list?page={{ page - 1 }}">← Previous</a>
+        {% endif %}
+      </div>
+      
+      <span class="text-sm text-gray-500">Page {{ page }} of {{ total_pages }}</span>
+      
+      <div>
+        {% if page < total_pages %}
+          <a class="doc-link-button" href="/jobs-list?page={{ page + 1 }}">Next →</a>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+</body>
+</html>
